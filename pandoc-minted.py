@@ -51,7 +51,7 @@ def unpack_metadata(meta):
         return {'language': 'text'}
     
 
-def minted(key, value, format, meta):
+def minted(key, value, format_, meta):
     ''' Use minted for code in LaTeX.
 
     Args:
@@ -60,7 +60,7 @@ def minted(key, value, format, meta):
         format  target output format
         meta    document metadata
     '''
-    if format != 'latex':
+    if format_ != 'latex':
         return
 
     # Determine what kind of code object this is.
@@ -79,7 +79,7 @@ def minted(key, value, format, meta):
 
     code = unpack_code(value, settings['language'])
 
-    return [Element(format, template.substitute(code))]
+    return [Element(format_, template.substitute(code))]
 
 
 if __name__ == '__main__':
